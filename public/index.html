@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Racha</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="top">
+        <h1>Racha</h1>
+        <p id="resumen">Cargando...</p>
+    </header>
+
+    <main id="tablero" class="tablero" aria-live="polite">
+        <!-- Las tarjetas se inyectan aquí -->
+    </main>
+
+    <p id="vacio" class="vacio" hidden>
+        No tienes hábitos aún. ¡Crea uno para empezar!
+    </p>
+
+    <button id="fab" class="fab" aria-label="Crear hábito">+</button>
+
+    <dialog id="dlg" class="dlg">
+        <form id="form">
+            <h2>Nuevo hábito</h2>
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" maxlength="40" required placeholder="Ej. Leer 10 páginas">
+            
+            <div id="colores" class="colores">
+                <!-- Radios de color inyectados por JS -->
+            </div>
+
+            <p id="error" class="error" role="alert"></p>
+
+            <div class="acciones">
+                <button type="button" id="cancelar">Cancelar</button>
+                <button type="submit">Crear</button>
+            </div>
+        </form>
+    </dialog>
+
+    <canvas id="confeti" class="confeti"></canvas>
+</body>
+</html>
