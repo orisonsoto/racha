@@ -39,5 +39,6 @@ test('RACHA-RECORD CA4: pendientes devuelve solo los vencidos sin marcar', () =>
 });
 
 test('RACHA-RECORD CA5: pendientes no repite ya avisados', () => {
-  assert.ok(!pendientes(base(), '2026-11-28', '10:00', ['a']).includes('a'), F('CA5'));
+  assert.deepEqual(pendientes(base(), '2026-11-28', '10:00', []), ['a', 'c'], F('CA5'));
+  assert.deepEqual(pendientes(base(), '2026-11-28', '10:00', ['a']), ['c'], F('CA5'));
 });

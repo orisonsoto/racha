@@ -36,6 +36,14 @@ test.after(async () => {
   if (respaldo === null) fs.rmSync(DATA, { force: true }); else fs.writeFileSync(DATA, respaldo);
 });
 
+test('RACHA-RECORD CA6: cuerpo JSON null o no objeto responde 400 y no 500', async () => {
+  for (const cuerpo of ['null', '42', '"x"', '[]']) {
+    const r = await pedir('PUT', '/api/habitos/a/hora', cuerpo);
+    assert.equal(r.status, 400, F('CA6') + ' cuerpo=' + cuerpo);
+    assert.ok(r.json && r.json.error, F('CA6'));
+  }
+});
+
 test('RACHA-RECORD CA6: PUT /api/habitos/:id/hora', async () => {
   const ok = await pedir('PUT', '/api/habitos/a/hora', { hora: '08:00' });
   assert.equal(ok.status, 200, F('CA6'));
