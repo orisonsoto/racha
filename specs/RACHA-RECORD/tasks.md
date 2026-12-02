@@ -2,9 +2,11 @@
 id: RACHA-RECORD
 level: MEDIUM
 phase: tasks
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: PO
+approved_at: 2026-12-02T15:48:13.676Z
+approved_sha256: 7105955849c1892a1164859a58ce5f6283d66b37e76c6af41a57a4e053be4397
+approved_via: mandato
 ---
 # RACHA-RECORD — Tareas
 
