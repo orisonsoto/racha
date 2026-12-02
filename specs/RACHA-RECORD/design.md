@@ -2,9 +2,11 @@
 id: RACHA-RECORD
 level: MEDIUM
 phase: design
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: PO
+approved_at: 2026-12-02T15:44:45.342Z
+approved_sha256: d68bd41f2e490e57b4962f101e5c8350173d932927f23510696782b537038ea8
+approved_via: 
 ---
 # RACHA-RECORD — Diseño
 
