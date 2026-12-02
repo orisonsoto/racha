@@ -187,6 +187,10 @@ $('#fab').addEventListener('click', () => {
 
 $('#cancelar').addEventListener('click', () => dlg.close());
 
+// Si el POST funciona y el PUT de la hora falla, el reintento reutiliza el habito ya creado.
+let creadoId = null;
+dlg.addEventListener('close', () => { creadoId = null; });
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const nombre = nombreInput.value.trim();
@@ -198,10 +202,20 @@ form.addEventListener('submit', async (e) => {
   }
 
   try {
-    await api('/api/habitos', {
-      method: 'POST',
-      body: JSON.stringify({ nombre, color }),
-    });
+    if (!creadoId) {
+      const creado = await api('/api/habitos', {
+        method: 'POST',
+        body: JSON.stringify({ nombre, color }),
+      });
+      creadoId = creado.id;
+    }
+    const hora = $('#hora').value;
+    if (hora) {
+      await api('/api/habitos/' + creadoId + '/hora', {
+        method: 'PUT',
+        body: JSON.stringify({ hora }),
+      });
+    }
     dlg.close();
     cargar();
   } catch (err) {

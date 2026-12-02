@@ -8,6 +8,7 @@ const crypto = require('crypto');
 const { leerHabitos, guardarHabitos } = require('./lib/store');
 const { crearHabito, eliminarHabito } = require('./lib/habitos');
 const { alternarHoy } = require('./lib/marcar');
+const { validarHora, fijarHora } = require('./lib/recordatorios');
 const { calcularRacha } = require('./lib/racha');
 const { progresoSemana } = require('./lib/semana');
 
@@ -123,7 +124,40 @@ const server = http.createServer(async (req, res) => {
                 } else {
                     sendJson(res, 404, { error: 'no encontrado' });
                 }
-            } else if (pathname.match(/^\/api\/habitos\/[^\/]+$/)) {
+            } else if (pathname.match(/^\/api\/habitos\/[^\/]+\/hora$/)) {
+            if (req.method === 'PUT') {
+                const parts = pathname.split('/');
+                const id = parts[3];
+                const body = await parseBody(req);
+                let data;
+                try {
+                    data = JSON.parse(body);
+                } catch (e) {
+                    return sendJson(res, 400, { error: 'json invalido' });
+                }
+                if (!data || typeof data !== 'object' || Array.isArray(data)) {
+                    return sendJson(res, 400, { error: 'json invalido' });
+                }
+                const habitos = leerHabitos(DATA);
+                const idx = habitos.findIndex(h => h.id === id);
+                if (idx === -1) {
+                    return sendJson(res, 404, { error: 'no encontrado' });
+                }
+                if (data.hora !== null && !validarHora(data.hora)) {
+                    return sendJson(res, 400, { error: 'hora invalida' });
+                }
+                try {
+                    const nuevos = fijarHora(habitos, id, data.hora);
+                    const nuevoHab = nuevos[idx];
+                    guardarHabitos(DATA, nuevos);
+                    sendJson(res, 200, nuevoHab);
+                } catch (e) {
+                    return sendJson(res, 400, { error: e.message });
+                }
+            } else {
+                sendJson(res, 404, { error: 'no encontrado' });
+            }
+        } else if (pathname.match(/^\/api\/habitos\/[^\/]+$/)) {
                 if (req.method === 'DELETE') {
                     const parts = pathname.split('/');
                     const id = parts[3];
