@@ -135,6 +135,9 @@ const server = http.createServer(async (req, res) => {
                 } catch (e) {
                     return sendJson(res, 400, { error: 'json invalido' });
                 }
+                if (!data || typeof data !== 'object' || Array.isArray(data)) {
+                    return sendJson(res, 400, { error: 'json invalido' });
+                }
                 const habitos = leerHabitos(DATA);
                 const idx = habitos.findIndex(h => h.id === id);
                 if (idx === -1) {
