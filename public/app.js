@@ -180,6 +180,7 @@ $('#fab').addEventListener('click', () => {
   dlg.showModal();
   errorEl.textContent = '';
   nombreInput.value = '';
+  $('#hora').value = '';
   nombreInput.focus();
   const firstRadio = document.querySelector('input[name="color"]');
   if (firstRadio) firstRadio.checked = true;
@@ -198,10 +199,14 @@ form.addEventListener('submit', async (e) => {
   }
 
   try {
-    await api('/api/habitos', {
+    const creado = await api('/api/habitos', {
       method: 'POST',
       body: JSON.stringify({ nombre, color }),
     });
+    const hora = $('#hora').value;
+    if (hora) {
+      await api(`/api/habitos/${creado.id}/hora`, { method: 'PUT', body: JSON.stringify({ hora }) });
+    }
     dlg.close();
     cargar();
   } catch (err) {
@@ -217,4 +222,5 @@ PALETA.forEach((c, i) => {
   $('#colores').appendChild(r);
 });
 
+if (window.RachaRecordatorios) window.RachaRecordatorios.iniciar(() => habitos);
 cargar();
