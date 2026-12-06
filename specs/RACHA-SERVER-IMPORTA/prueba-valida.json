@@ -1,0 +1,11 @@
+[
+  {
+    "tarea": "T1",
+    "ok": true,
+    "motivo": "",
+    "ca": [
+      "CA1"
+    ],
+    "detalle": "FALLA de los CA de la tarea: CA1"
+  }
+]

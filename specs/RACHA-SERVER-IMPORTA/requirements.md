@@ -1,8 +1,13 @@
 ---
 id: RACHA-SERVER-IMPORTA
-level: SMALL
+level: MEDIUM
 phase: requirements
 tipo: servicio
+status: approved
+approved_by: PO
+approved_at: 2026-12-06T01:06:57.378Z
+approved_sha256: 3ea99e3f862add8c4f815782ec6394ea416a90df926b41fbfaaf506e94a385f5
+approved_via: mandato
 ---
 # RACHA-SERVER-IMPORTA — Requisitos
 
