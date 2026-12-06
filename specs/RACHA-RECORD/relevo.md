@@ -9,7 +9,7 @@
 ## Pendiente
 - Revisor de tipo: bloqueado por orq-obligatoria ("Claude 87.5 % > 70 % de los tokens de la historia activa").
 - Prueba de navegador del flujo principal: la exige `calidad.mjs` para tipo `web` (`~/.claude/calidad/minimos.json`: pruebas ["navegador"], nota "Probar en navegador el flujo principal."). Se detecta si el comando `Pruebas:` de una tarea o la ruta de un archivo de prueba contiene navegador, browser, playwright, cypress o puppeteer.
-- Seguimiento aparte: RACHA-SERVER-IMPORTA (server.js redefine validarHora, fijarHora y pendientes).
+- Seguimiento aparte: RACHA-SERVER-IMPORTA (server.js redefine validarHora, fijarHora y pendientes); aparcada, ver specs/RACHA-SERVER-IMPORTA/relevo.md.
 
 ## Siguiente paso
 1. El PO decide quien revisa (levantar orq-obligatoria para el revisor o revisor por otro motor) y quien escribe la prueba de navegador.
