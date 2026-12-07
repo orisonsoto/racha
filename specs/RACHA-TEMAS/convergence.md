@@ -32,6 +32,7 @@ VEREDICTO-REVISION: APPROVE (segunda pasada)
 - CA5: selector, data-tema en la raíz, persistencia, script en head sin defer y contraste AA calculado en los tres temas.
 - CA6: reduced-motion con animation: none y transition: none cubre aurora y las transiciones.
 - Notas LOW sin bloqueo: transición parcial (solo body y select, no el degradado de las tarjetas); .borrar en reposo y .fab con contraste bajo (preexistentes); --line en claro bajo 3:1 (decorativo); la prueba de contraste no cubre --muted sobre tarjetas tintadas.
+- 3.ª pasada (tras merge de origin/main, a petición de la Main): revisor sonnet independiente, 0 CRITICAL y 0 HIGH. Conserva temas.js en head sin defer y el select#tema, junto con recordatorios.js y el bloque de avisos de main; sin marcadores de conflicto. Nota: el recordatorios.js duplicado viene de main. VEREDICTO-REVISION: APPROVE.
 - Desviaciones de spec: ninguna; design.md no necesita cambios.
 
 VEREDICTO: PASS
