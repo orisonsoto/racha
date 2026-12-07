@@ -39,6 +39,16 @@ Notas (MEDIUM/LOW, no bloquean, sin actualizar la spec):
 - Al importar un id existente, las `fechas` se sustituyen y no se unen (coherente con CA5).
 Suite: `node --test test/*.test.js` 48/48. `calidad.mjs veredicto RACHA-EXPORT`: PASS (aviso de cobertura).
 
+## Prueba de humo
+Hecha por la Main contra el servidor de la rama (puerto 3100, datos de prueba en el scratchpad):
+- Botón Exportar con `download`: ✓
+- Input file `.json`: ✓
+- `GET /api/export` con `filename="racha-export.json"`: ✓
+- `POST /api/import`: 200 con anadidos 1, actualizados 1 y total 2; persistido en disco con `hora` conservada: ✓
+- Cuerpo `{`: 400 `json invalido`: ✓
+- `mensajeImport(200, {total:3})`: «Importacion correcta: 3 habitos» ✓
+Nota LOW (no bloquea): el enlace Exportar (azul oscuro sobre el tema Oscuro) tiene poco contraste.
+
 ## Uso por motor (por líneas de código de producción, aproximado)
 - local (llm-local vía escalera y llm-draft): ~56 % (lib/exportar.js, T3).
 - Claude: ~44 % (T1, T2, y el arreglo CA6/CA7 de la Main por JUSTIFY firmado por el PO).
