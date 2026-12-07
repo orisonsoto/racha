@@ -2,9 +2,11 @@
 id: RACHA-TEMAS
 level: MEDIUM
 phase: tasks
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: PO
+approved_at: 2026-12-07T07:50:30.244Z
+approved_sha256: a1677be81e7189029c465d97f430b745f699623c743c555ee17e666f7dfbdd51
+approved_via: mandato
 ---
 # RACHA-TEMAS — Tareas
 

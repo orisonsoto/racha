@@ -3,9 +3,11 @@ id: RACHA-TEMAS
 level: MEDIUM
 tipo: web
 phase: requirements
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: PO
+approved_at: 2026-12-07T07:50:17.528Z
+approved_sha256: fcdf4aa052bd76533189950136766bf96b6364014cad36b5b620c54701ec8bcd
+approved_via: mandato
 ---
 # RACHA-TEMAS · Temas: selector de 3 temas animados — Requisitos
 

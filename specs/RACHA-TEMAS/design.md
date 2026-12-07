@@ -2,9 +2,11 @@
 id: RACHA-TEMAS
 level: MEDIUM
 phase: design
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: PO
+approved_at: 2026-12-07T07:50:23.981Z
+approved_sha256: 9f0401c3de3ff92f0402babd20b8a5187620f648cc768272c4a091ab98a3d70b
+approved_via: mandato
 ---
 # RACHA-TEMAS — Diseño
 
