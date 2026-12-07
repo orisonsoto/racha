@@ -1,0 +1,13 @@
+{
+  "name": "racha",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Racha: app local de habitos",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

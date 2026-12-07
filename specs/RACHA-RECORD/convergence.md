@@ -11,26 +11,29 @@ status: pass
 <!-- trace:begin -->
 | CA | prueba (archivo:linea) | estado |
 | --- | --- | --- |
-| RACHA-RECORD CA1 | test/recordatorios.test.js:25 | pass |
-| RACHA-RECORD CA2 | test/recordatorios.test.js:30 | pass |
-| RACHA-RECORD CA3 | test/recordatorios.test.js:38 | pass |
-| RACHA-RECORD CA4 | test/recordatorios.test.js:44 | pass |
-| RACHA-RECORD CA5 | test/recordatorios.test.js:48 | pass |
-| RACHA-RECORD CA6 | test/recordatorios-api.test.js:39 | pass |
-| RACHA-RECORD CA7 | test/recordatorios-ui.test.js:10 | pass |
+| RACHA-RECORD CA1 | test/recordatorios.test.js:18 | pass |
+| RACHA-RECORD CA2 | test/recordatorios.test.js:23 | pass |
+| RACHA-RECORD CA3 | test/recordatorios.test.js:31 | pass |
+| RACHA-RECORD CA4 | test/recordatorios.test.js:37 | pass |
+| RACHA-RECORD CA5 | test/recordatorios.test.js:41 | pass |
+| RACHA-RECORD CA6 | e2e/recordatorios.browser.spec.js:58 | pass |
+| RACHA-RECORD CA7 | e2e/recordatorios.browser.spec.js:29 | pass |
 <!-- trace:end -->
 
 ## Revisión contra la spec (revisor Claude)
-Implementó: T1 local:local-code (intento 1) · T2 omni:orq2-code (intento 2) · T3 omni:orq2-code (intento 2) · T4 codex-h9 (intento 4) · T5 Claude por ticket de escalada (PO AUTORIZO-JUSTIFY RACHA-RECORD)
-Revisor: pendiente
-Revisado: ed8a111696e8 · archivos: lib/recordatorios.js, server.js, public/recordatorios.js, public/index.html, public/app.js, test/recordatorios.test.js
+Implementó: T1 claude (ticket escalada-RACHA-RECORD-T1), T2 llm-local (escalera; Claude corrigió import de alternarHoy y exports), T3 claude (ticket escalada-RACHA-RECORD-T3)
+Revisor: ecc:typescript-reviewer · modelo: sonnet · escalón: 1
+Revisado: 03e3144678c2 (2.ª pasada, tras los arreglos; la 1.ª fue f55eb5b4d7cc) · archivos: lib/recordatorios.js, server.js, public/recordatorios.js, public/index.html, public/app.js, test/recordatorios.test.js
+Pre-revisión: orq2-code omitida: no se ejecutó; el revisor sonnet revisa el diff entero
 
-Pre-revisión: orq2-code 2 hallazgos (orq2-code truncado por max_tokens; respondió el respaldo local:local-code). Los demás hallazgos de la pre-revisión son falsos positivos: avisados() sí usa sessionStorage.getItem(clave()); h.hora <= hhmm está mitigado por racha.avisados (CA5); el resto es estilo.
+Resumen del revisor: sin hallazgos CRITICAL ni HIGH; sin regresion en server.js (rama /hoy con alternarHoy intacta); contrato PUT conforme a design.md; cliente conforme a CA7 (permiso por clic, 30 s, sessionStorage racha.avisados.<fecha>, texto de desactivadas); sin XSS ni secretos. VEREDICTO-REVISION: APPROVE.
+Notas (MEDIUM/LOW, no bloquean):
+- MEDIUM server.js ~141: cuerpo JSON literal `null` lanza TypeError y responde 500 en vez de 400 hora invalida.
+- MEDIUM public/app.js ~201: si el POST funciona y el PUT falla, el reintento duplica el habito.
+- LOW: sessionStorage es por pestana; `pendientes` de lib no se usa en el cliente (logica replicada con hechoHoy del API).
+- MEDIUM test CA5: solo comprueba !includes('a'); un pendientes que devolviera siempre [] tambien pasaria (anadir aserciones positivas).
+- LOW: sangria rota del bloque nuevo en server.js (cosmetico).
+2.ª pasada (sonnet, diff 8775a0e..HEAD): las 3 notas MEDIUM quedan resueltas sin regresion (PUT con cuerpo no-objeto -> 400, T2 por escalera local; reintento reutiliza el habito creado, public/app.js; CA5 con aserciones positivas). E2E real de CA7 con Playwright 1.65.2 (chromium, reloj fijo, data/habitos.json restaurado); package.json con version exacta, solo local. Sin CRITICAL/HIGH. LOW: un cancelar tras un PUT fallido deja un habito sin hora; el reintento ignora cambios de nombre/color. VEREDICTO-REVISION: APPROVE.
+Letra y espiritu de CA1-CA7: cumplidos; CA7 y el reintento de CA6 se prueban ahora en navegador real (e2e/recordatorios.browser.spec.js). Sin desviaciones que exijan actualizar la spec.
 
-### Defecto de la orquestación
-- lib/recordatorios.js quedó con todo su contenido duplicado (validarHora, fijarHora, pendientes y module.exports dos veces) en el commit e1ff28c, salida de la escalera en RACHA-RECORD T3, intento 2, motor omni:orq2-code (el intento 1, local:local-code, falló por sintaxis). Las pruebas pasaban igual porque la segunda copia sobrescribe a la primera; el juez de la escalera no lo detectó. Corregido en 6ddee8b.
-
-### Seguimiento
-- RACHA-SERVER-IMPORTA (SMALL): server.js redefine validarHora, fijarHora y pendientes en vez de importarlas de lib/recordatorios.js (entró con T4, codex-h9, a82d64e). Comportamiento correcto y CA6 en verde; es duplicación de código, no fallo.
-
-VEREDICTO:
+VEREDICTO: PASS
