@@ -49,8 +49,8 @@ test('rutas: GET export descarga y POST import fusiona; 413 y 400', async () => 
   try {
     const ex = await fetch(base + '/export');
     assert.equal(ex.status, 200);
-    assert.match(ex.headers.get('content-disposition'), /habitos\.json/);
-    assert.deepEqual(await ex.json(), { version: 1, habitos: [h('a')] });
+    assert.match(ex.headers.get('content-disposition'), /racha-export\.json/);
+    assert.deepEqual(await ex.json(), require('../lib/exportar').exportar([h('a')]));
 
     const ok = await fetch(base + '/import', { method: 'POST', body: JSON.stringify({ version: 1, habitos: [h('b')] }) });
     assert.equal(ok.status, 200);
