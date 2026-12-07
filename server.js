@@ -8,9 +8,9 @@ const crypto = require('crypto');
 const { leerHabitos, guardarHabitos } = require('./lib/store');
 const { crearHabito, eliminarHabito } = require('./lib/habitos');
 const { alternarHoy } = require('./lib/marcar');
-const { validarHora, fijarHora } = require('./lib/recordatorios');
 const { calcularRacha } = require('./lib/racha');
 const { progresoSemana } = require('./lib/semana');
+const { validarHora, fijarHora, pendientes } = require('./lib/recordatorios');
 
 const DATA = path.join(__dirname, 'data', 'habitos.json');
 const PUBLIC = path.join(__dirname, 'public');
@@ -104,6 +104,27 @@ const server = http.createServer(async (req, res) => {
                     const hab = creado.habito;
                     guardarHabitos(DATA, creado.habitos);
                     sendJson(res, 201, vista(hab, h));
+                } else {
+                    sendJson(res, 404, { error: 'no encontrado' });
+                }
+            } else if (pathname.match(/^\/api\/habitos\/[^\/]+\/hora$/)) {
+                if (req.method === 'PUT') {
+                    const body = await parseBody(req);
+                    let data;
+                    try {
+                        data = JSON.parse(body);
+                    } catch (e) {
+                        return sendJson(res, 400, { error: 'json invalido' });
+                    }
+                    const id = pathname.split('/')[3];
+                    let nuevos;
+                    try {
+                        nuevos = fijarHora(leerHabitos(DATA), id, data?.hora);
+                    } catch (e) {
+                        return sendJson(res, e.message === 'no encontrado' ? 404 : 400, { error: e.message });
+                    }
+                    guardarHabitos(DATA, nuevos);
+                    sendJson(res, 200, vista(nuevos.find(h => h.id === id), hoy()));
                 } else {
                     sendJson(res, 404, { error: 'no encontrado' });
                 }
@@ -206,4 +227,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { server };
+module.exports = { server, validarHora, fijarHora, pendientes };
