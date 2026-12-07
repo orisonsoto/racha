@@ -2,9 +2,11 @@
 id: RACHA-STATS
 level: MEDIUM
 phase: tasks
-status: draft
-approved_by:
-approved_at:
+status: approved
+approved_by: PO
+approved_at: 2026-12-07T21:40:12.889Z
+approved_sha256: a94e12764ba0827041eee997e553c2553b61066d0b142f925e9ecd6b1e026e0e
+approved_via: mandato
 ---
 # RACHA-STATS — Tareas
 
