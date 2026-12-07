@@ -1,7 +1,7 @@
 ---
 id: RACHA-SERVER-IMPORTA
 phase: convergence
-status: pending
+status: pass
 ---
 # RACHA-SERVER-IMPORTA — Convergencia
 
@@ -22,3 +22,9 @@ Sin verificar: e2e Playwright (no instalado en este worktree).
 Local 100 % de la implementación; Claude: plan, prueba en rojo, integración y revisión; Codex, OmniRoute y agy 0 %.
 
 VEREDICTO: PASS
+
+<!-- trace:begin -->
+| CA | prueba (archivo:linea) | estado |
+| --- | --- | --- |
+| RACHA-SERVER-IMPORTA CA1 | test/server-importa-integracion.test.js:25 | pass |
+<!-- trace:end -->
