@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Racha</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="temas.js"></script>
     <script src="app.js" defer></script>
     <script src="recordatorios.js" defer></script>
 </head>
@@ -12,6 +13,13 @@
     <header class="top">
         <h1>Racha</h1>
         <p id="resumen">Cargando...</p>
+        <label class="tema-sel" for="tema">Tema
+            <select id="tema" name="tema">
+                <option value="oscuro">Oscuro</option>
+                <option value="claro">Claro</option>
+                <option value="aurora">Aurora</option>
+            </select>
+        </label>
     </header>
 
     <main id="tablero" class="tablero" aria-live="polite">

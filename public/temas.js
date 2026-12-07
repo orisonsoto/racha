@@ -21,5 +21,21 @@
 
   var api = { TEMAS: TEMAS, CLAVE: CLAVE, temaValido: temaValido, leerTema: leerTema, guardarTema: guardarTema, aplicarTema: aplicarTema };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.Temas = api;
+  else {
+    root.Temas = api;
+    var almacen = null;
+    try { almacen = root.localStorage; } catch (e) { almacen = null; }
+    var inicial = leerTema(almacen);
+    aplicarTema(root.document, inicial);
+    root.document.addEventListener('DOMContentLoaded', function () {
+      var sel = root.document.getElementById('tema');
+      if (!sel) return;
+      sel.value = inicial;
+      sel.addEventListener('change', function () {
+        if (!temaValido(sel.value)) return;
+        aplicarTema(root.document, sel.value);
+        guardarTema(almacen, sel.value);
+      });
+    });
+  }
 }(typeof window !== 'undefined' ? window : this));
