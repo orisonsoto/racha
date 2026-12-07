@@ -8,29 +8,12 @@ const crypto = require('crypto');
 const { leerHabitos, guardarHabitos } = require('./lib/store');
 const { crearHabito, eliminarHabito } = require('./lib/habitos');
 const { alternarHoy } = require('./lib/marcar');
-const { validarHora, fijarHora } = require('./lib/recordatorios');
 const { calcularRacha } = require('./lib/racha');
 const { progresoSemana } = require('./lib/semana');
+const { validarHora, fijarHora, pendientes } = require('./lib/recordatorios');
 
 const DATA = path.join(__dirname, 'data', 'habitos.json');
 const PUBLIC = path.join(__dirname, 'public');
-
-function validarHora(h) {
-    return h === null || (typeof h === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(h));
-}
-
-function fijarHora(habitos, id, hora) {
-    if (!validarHora(hora)) throw new Error('hora invalida');
-    if (!habitos.some(h => h.id === id)) throw new Error('no encontrado');
-    return habitos.map(h => h.id === id ? { ...h, hora } : h);
-}
-
-function pendientes(habitos, hoy, ahoraHHMM, yaAvisados) {
-    return habitos
-        .filter(h => h.hora != null && h.hora <= ahoraHHMM &&
-            !h.fechas.includes(hoy) && !yaAvisados.includes(h.id))
-        .map(h => h.id);
-}
 
 function hoy() {
     const d = new Date();
