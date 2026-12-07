@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Racha</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="recordatorios.js" defer></script>
     <script src="app.js" defer></script>
     <script src="recordatorios.js" defer></script>
 </head>
@@ -12,6 +13,8 @@
     <header class="top">
         <h1>Racha</h1>
         <p id="resumen">Cargando...</p>
+        <p class="avisos"><span id="avisos-estado">Notificaciones desactivadas</span>
+            <button type="button" id="avisos-permiso">Activar avisos</button></p>
     </header>
 
     <main id="tablero" class="tablero" aria-live="polite">
@@ -30,6 +33,9 @@
             <label for="nombre">Nombre</label>
             <input type="text" id="nombre" name="nombre" maxlength="40" required placeholder="Ej. Leer 10 páginas">
             
+            <label for="hora">Recordatorio (opcional)</label>
+            <input type="time" id="hora" name="hora">
+
             <div id="colores" class="colores">
                 <!-- Radios de color inyectados por JS -->
             </div>
