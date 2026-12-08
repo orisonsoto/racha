@@ -1,0 +1,33 @@
+[
+  {
+    "tarea": "T1",
+    "ok": true,
+    "motivo": "",
+    "ca": [
+      "CA1",
+      "CA2",
+      "CA3",
+      "CA4",
+      "CA5"
+    ],
+    "detalle": "FALLA de los CA de la tarea: CA2"
+  },
+  {
+    "tarea": "T2",
+    "ok": true,
+    "motivo": "",
+    "ca": [
+      "CA6"
+    ],
+    "detalle": "FALLA de los CA de la tarea: CA6"
+  },
+  {
+    "tarea": "T3",
+    "ok": true,
+    "motivo": "",
+    "ca": [
+      "CA7"
+    ],
+    "detalle": "FALLA de los CA de la tarea: CA7"
+  }
+]

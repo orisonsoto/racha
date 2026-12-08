@@ -13,6 +13,7 @@ const { progresoSemana } = require('./lib/semana');
 const { validarHora, fijarHora, pendientes } = require('./lib/recordatorios');
 
 const { manejarTransfer } = require('./lib/rutas-transfer');
+const { estadisticas } = require('./lib/stats');
 const DATA = process.env.RACHA_DATA || path.join(__dirname, 'data', 'habitos.json');
 const PUBLIC = path.join(__dirname, 'public');
 
@@ -77,6 +78,13 @@ const server = http.createServer(async (req, res) => {
 
         if (pathname.startsWith('/api')) {
             if (await manejarTransfer(req, res, pathname, DATA)) return;
+            if (pathname === '/api/stats' && req.method === 'GET') {
+                try {
+                    return sendJson(res, 200, estadisticas(leerHabitos(DATA), hoy()));
+                } catch (e) {
+                    return sendJson(res, 500, { error: 'datos corruptos' });
+                }
+            }
             if (pathname === '/api/habitos') {
                 if (req.method === 'GET') {
                     const habitos = leerHabitos(DATA);
