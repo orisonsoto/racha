@@ -6,6 +6,7 @@
     <title>Racha</title>
     <link rel="stylesheet" href="styles.css">
     <script src="temas.js"></script>
+    <script src="exportar.js" defer></script>
     <script src="recordatorios.js" defer></script>
     <script src="app.js" defer></script>
     <script src="recordatorios.js" defer></script>
@@ -21,8 +22,16 @@
                 <option value="aurora">Aurora</option>
             </select>
         </label>
+        <nav class="acciones-export">
+            <a href="/api/export" download class="btn-exportar">Exportar</a>
+            <label class="btn-importar">
+                Importar
+                <input type="file" id="importar-archivo" accept=".json" hidden>
+            </label>
+        </nav>
         <p class="avisos"><span id="avisos-estado">Notificaciones desactivadas</span>
             <button type="button" id="avisos-permiso">Activar avisos</button></p>
+        <p id="importar-mensaje" class="mensaje-importacion"></p>
     </header>
 
     <main id="tablero" class="tablero" aria-live="polite">

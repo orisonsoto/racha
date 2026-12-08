@@ -1,0 +1,29 @@
+[
+  {
+    "tarea": "T1",
+    "ok": false,
+    "motivo": "verde",
+    "ca": [
+      "CA8"
+    ],
+    "detalle": "el comando termino con 0 antes de implementar"
+  },
+  {
+    "tarea": "T2",
+    "ok": true,
+    "motivo": "",
+    "ca": [
+      "CA8"
+    ],
+    "detalle": "FALLA de los CA de la tarea: CA8"
+  },
+  {
+    "tarea": "T3",
+    "ok": true,
+    "motivo": "",
+    "ca": [
+      "CA8"
+    ],
+    "detalle": "FALLA de los CA de la tarea: CA8"
+  }
+]

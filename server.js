@@ -12,7 +12,8 @@ const { calcularRacha } = require('./lib/racha');
 const { progresoSemana } = require('./lib/semana');
 const { validarHora, fijarHora, pendientes } = require('./lib/recordatorios');
 
-const DATA = path.join(__dirname, 'data', 'habitos.json');
+const { manejarTransfer } = require('./lib/rutas-transfer');
+const DATA = process.env.RACHA_DATA || path.join(__dirname, 'data', 'habitos.json');
 const PUBLIC = path.join(__dirname, 'public');
 
 function hoy() {
@@ -75,6 +76,7 @@ const server = http.createServer(async (req, res) => {
         let pathname = url.pathname;
 
         if (pathname.startsWith('/api')) {
+            if (await manejarTransfer(req, res, pathname, DATA)) return;
             if (pathname === '/api/habitos') {
                 if (req.method === 'GET') {
                     const habitos = leerHabitos(DATA);
